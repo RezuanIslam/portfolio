@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+
+const live = (c: any) => !c.data.draft;
+const projects = (await getCollection('projects')).filter(live).sort((a, b) => a.data.order - b.data.order);
+const skills = (await getCollection('skills')).filter(live).sort((a, b) => a.data.order - b.data.order);
+const certs = (await getCollection('certifications')).filter(live);
+const ach = (await getCollection('achievements')).filter(live).sort((a, b) => b.data.year - a.data.year);
+const p = site.profiles;
+const domains = ['Cybersecurity', 'Digital Forensics', 'Software Engineering', 'AI & Data Science'];
+---
+<Base title="Engineering" description="Projects, skills, certifications and recognition of Rezuan Islam across cybersecurity, digital forensics, software engineering and AI.">
+  <div class="page-hero">
+    <span class="label">File C · Engineering</span>
+    <h1>Secure by design, shipped end to end.</h1>
+    <p class="lead">Four stacks, one habit: build it, test it honestly, explain how it works. I am open to security, software and AI engineering roles.</p>
+    <div class="btn-row">
+      {p.github && <a class="btn" href={p.github} rel="noopener">GitHub</a>}
+      {p.linkedin && <a class="btn" href={p.linkedin} rel="noopener">LinkedIn</a>}
+      {p.hackerrank && <a class="btn" href={p.hackerrank} rel="noopener">HackerRank</a>}
+      {site.cvUrl && <a class="btn primary" href={site.cvUrl}>Download CV</a>}
+    </div>
+  </div>
+
+  <section aria-labelledby="proj">
+    <div class="sec-head"><h2 id="proj">Projects</h2><span class="mono muted">Security and forensics first</span></div>
+    <div class="grid c2">
+      {projects.map((x) => (
+        <article class="card project">
+          {x.data.context && <span class="ctx">{x.data.context}</span>}
+          <h3>{x.data.title}</h3>
+          <div><span class="pill hot">{x.data.category}</span></div>
+          <p class="muted" style="margin:0">{x.data.summary}</p>
+          {x.data.highlights.length > 0 && <ul>{x.data.highlights.map((h: string) => <li>{h}</li>)}</ul>}
+          <div>{x.data.stack.map((s: string) => <span class="pill">{s}</span>)}</div>
+          <div class="links">
+            {x.data.github && <a href={x.data.github} rel="noopener">Code ↗</a>}
+            {x.data.video && <a href={x.data.video} rel="noopener">Video ↗</a>}
+            {x.data.demo && <a href={x.data.demo} rel="noopener">Demo ↗</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="skills">
+    <div class="sec-head"><h2 id="skills">Skills across four stacks</h2></div>
+    <div class="grid c2">
+      {skills.map((s) => (
+        <div class="card skill">
+          <h3>{s.data.stack}</h3>
+          <p class="muted">{s.data.tagline}</p>
+          {s.data.groups.map((g: any) => (
+            <div class="grp"><b>{g.name}</b>{g.items.map((i: string) => <span class="pill">{i}</span>)}</div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="certs">
+    <div class="sec-head"><h2 id="certs">Certifications</h2></div>
+    <div class="grid c2">
+      {domains.map((d) => {
+        const list = certs.filter((c) => c.data.domain === d);
+        return list.length ? (
+          <div class="card">
+            <span class="label">{d}</span>
+            <ul style="padding-left:18px;margin:10px 0 0">
+              {list.map((c) => (
+                <li><strong>{c.data.credentialUrl ? <a href={c.data.credentialUrl} rel="noopener">{c.data.title}</a> : c.data.title}</strong><br /><span class="muted">{c.data.issuer}{c.data.date ? ` · ${c.data.date}` : ''}</span></li>
+              ))}
+            </ul>
+          </div>
+        ) : null;
+      })}
+    </div>
+  </section>
+
+  <section aria-labelledby="rec">
+    <div class="sec-head"><h2 id="rec">Recognition</h2></div>
+    <div class="ach">
+      {ach.map((a) => (
+        <article class="card" data-year={a.data.year}>
+          <span class="type">{a.data.type}</span>
+          <h3>{a.data.title}</h3>
+          <p class="muted" style="margin-bottom:8px">{a.data.organisation}{a.data.dateLabel ? ` · ${a.data.dateLabel}` : ''}{a.data.role ? ` · ${a.data.role}` : ''}</p>
+          <div class="links">{a.data.links.map((l: any) => <a href={l.url} rel="noopener">{l.label} ↗</a>)}</div>
+        </article>
+      ))}
+    </div>
+    <figure style="margin:32px 0 0" class="photo-frame">
+      <img src="/images/uwtsd-feature.jpg" alt="Screenshot of the University of Wales Trinity Saint David news article about Rezuan Islam graduating with Distinction" loading="lazy" />
+    </figure>
+  </section>
+</Base>

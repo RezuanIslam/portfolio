@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const services = [
+  { t: 'Cybersecurity for small firms', d: 'Protection and assurance for UK small businesses, from assessment to day-to-day defence.', u: '/services/cybersecurity', first: true },
+  { t: 'AI automation and IT consultancy', d: 'Find where AI saves time, build it, and train the team to use it.', u: '/services/ai-it-consultancy' },
+  { t: 'Custom software and mobile apps', d: 'Built to a brief with a fixed price or capped budget agreed in writing.', u: '/services/software-development' },
+  { t: 'Business systems and ERP', d: 'Accounts and operations in one system, built around a single trade.', u: '/services/business-systems-erp' },
+];
+const products = [
+  ['Softilo Defender', 'Threat detection and response, where a person approves every containment.'],
+  ['Softilo Assure', 'Security assurance for small businesses.'],
+  ['Relay', 'An AI receptionist that answers calls and sends messages to WhatsApp.'],
+  ['Softilo One', 'A business operating system that turns till data into plain answers.'],
+];
+---
+<Base title="Softilo" description="Rezuan Islam is Co-founder and COO of Softilo Limited, a UK software, AI and cybersecurity company.">
+  <div class="page-hero">
+    <span class="label">File B · Softilo</span>
+    <h1>Building the software small businesses run on.</h1>
+    <p class="lead">I am {site.softiloRole} of Softilo Limited, a UK technology company that builds its own products and custom software and AI agents to order. My focus is making security the foundation, not an add-on.</p>
+    <div class="btn-row"><a class="btn primary" href={site.softiloUrl} rel="noopener">Visit softilo.co.uk ↗</a><a class="btn" href="/contact">Talk to me about a project</a></div>
+  </div>
+
+  <section aria-labelledby="vision">
+    <div class="sec-head"><h2 id="vision">The mission</h2></div>
+    <div class="callout"><p style="margin:0;font-family:var(--serif);font-size:1.3rem">To provide digital solutions from small and medium businesses to enterprise level that make their lives easier and help them grow, and to make Softilo the most trustworthy and reliable company to bring any business problem to.</p></div>
+  </section>
+
+  <section aria-labelledby="svc">
+    <div class="sec-head"><h2 id="svc">What we do</h2><span class="mono muted">Security first</span></div>
+    <div class="grid c2">
+      {services.map((s) => (
+        <div class="card">
+          {s.first && <span class="pill hot">Lead service</span>}
+          <h3>{s.t}</h3>
+          <p class="muted">{s.d}</p>
+          <a class="mono" href={site.softiloUrl + s.u} rel="noopener">Learn more ↗</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="prod">
+    <div class="sec-head"><h2 id="prod">Products I work close to</h2><a class="mono" href={site.softiloUrl + '/products'} rel="noopener">All products ↗</a></div>
+    <div class="grid c2">
+      {products.map(([n, d]) => (<div class="card"><h3>{n}</h3><p class="muted" style="margin:0">{d}</p></div>))}
+    </div>
+  </section>
+
+  <section aria-labelledby="co">
+    <div class="sec-head"><h2 id="co">The company</h2></div>
+    <div class="card">
+      <p><strong>Softilo Limited</strong>, registered in England and Wales, company no. 17501161. Incorporated October 2026. A growing team of 10 to 15 people serving businesses of every size.</p>
+      <p class="muted" style="margin:0">Client work includes an online shop and dashboard for a London phone-repair business, fingerprint time-keeping for a community pharmacy, and an e-commerce store for a Bangladeshi nutrition retailer. See the full list on the <a href={site.softiloUrl + '/work'} rel="noopener">Softilo client work page</a>.</p>
+    </div>
+  </section>
+</Base>

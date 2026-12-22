@@ -1,0 +1,220 @@
+# Admin panel for rezuanislam.com (Decap CMS).
+# Edits are saved as commits to your GitHub repo; the host rebuilds the site automatically.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/rezuan-portfolio   # <- change after you create the repo
+  branch: main
+  base_url: https://api.netlify.com   # Netlify's built-in GitHub login (OAuth provider)
+  auth_endpoint: auth
+local_backend: true            # lets you test the admin locally with: npx decap-server
+media_folder: public/images/uploads
+public_folder: /images/uploads
+site_url: https://rezuanislam.com
+display_url: https://rezuanislam.com
+
+collections:
+  - name: settings
+    label: "Site settings"
+    files:
+      - name: site
+        label: "Profile, links and contact"
+        file: src/data/site.json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: domain, label: Domain, widget: string }
+          - { name: headline, label: Headline, widget: string }
+          - { name: subline, label: Sub-headline, widget: text }
+          - { name: location, label: Location, widget: string }
+          - { name: email, label: Public email, widget: string, required: false }
+          - { name: openTo, label: "Open to (contact page)", widget: text }
+          - { name: faithLine, label: "Quiet personal line (blank hides it)", widget: string, required: false }
+          - { name: softiloUrl, label: Softilo URL, widget: string }
+          - { name: softiloRole, label: Role at Softilo, widget: string }
+          - { name: cvUrl, label: "CV link (PDF URL)", widget: string, required: false }
+          - name: profiles
+            label: Profile links (blank hides)
+            widget: object
+            fields:
+              - { name: github, label: GitHub, widget: string, required: false }
+              - { name: linkedin, label: LinkedIn, widget: string, required: false }
+              - { name: hackerrank, label: HackerRank, widget: string, required: false }
+              - { name: scholar, label: Google Scholar, widget: string, required: false }
+              - { name: researchgate, label: ResearchGate, widget: string, required: false }
+              - { name: orcid, label: ORCID, widget: string, required: false }
+              - { name: youtube, label: YouTube, widget: string, required: false }
+              - { name: tryhackme, label: TryHackMe, widget: string, required: false }
+              - { name: hackthebox, label: Hack The Box, widget: string, required: false }
+
+  - name: projects
+    label: "Projects"
+    label_singular: "Project"
+    folder: src/content/projects
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} · {{category}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: category, label: Category, widget: select, options: ["Cybersecurity", "Digital Forensics", "Software Engineering", "AI / Machine Learning"] }
+      - { name: summary, label: Summary, widget: text }
+      - { name: context, label: "Context (course, competition, client)", widget: string, required: false }
+      - { name: stack, label: "Tools and stack", widget: list, default: [] }
+      - { name: highlights, label: Highlights, widget: list, default: [] }
+      - { name: github, label: GitHub link, widget: string, required: false }
+      - { name: video, label: Video link, widget: string, required: false }
+      - { name: demo, label: Live demo link, widget: string, required: false }
+      - { name: order, label: "Order (lower shows first)", widget: number, default: 50, value_type: int }
+      - { name: featured, label: Featured, widget: boolean, default: false }
+      - { name: draft, label: "Draft (hidden on the site)", widget: boolean, default: false }
+
+  - name: publications
+    label: "Publications"
+    label_singular: "Publication"
+    folder: src/content/publications
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: kind, label: Type, widget: select, options: ["Conference paper", "Journal article", "Dissertation", "Thesis", "Preprint"] }
+      - { name: venue, label: "Venue or journal", widget: string }
+      - { name: date, label: Date, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { name: dateLabel, label: "Date label (e.g. September 2026)", widget: string, required: false }
+      - { name: authorPosition, label: "Author position (e.g. 1st of 5, Sole author)", widget: string }
+      - { name: theme, label: Theme, widget: select, options: ["AI for Security", "AI for Health", "AI for Agriculture"] }
+      - { name: link, label: "Paper link (IEEE Xplore, repository)", widget: string, required: false }
+      - { name: doi, label: DOI link, widget: string, required: false }
+      - { name: draft, label: "Draft (hidden)", widget: boolean, default: false }
+
+  - name: achievements
+    label: "Achievements and media"
+    label_singular: "Achievement"
+    folder: src/content/achievements
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: type, label: Type, widget: select, options: ["Competition", "Hackathon", "Media feature", "Award", "Grant", "Talk"] }
+      - { name: organisation, label: Organisation, widget: string }
+      - { name: year, label: Year, widget: number, value_type: int }
+      - { name: dateLabel, label: "Exact date label", widget: string, required: false }
+      - { name: role, label: Your role, widget: string, required: false }
+      - name: links
+        label: Links
+        widget: list
+        default: []
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: url, label: URL, widget: string }
+      - { name: draft, label: "Draft (hidden)", widget: boolean, default: false }
+
+  - name: certifications
+    label: "Certifications"
+    label_singular: "Certification"
+    folder: src/content/certifications
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: issuer, label: Issuer, widget: string }
+      - { name: date, label: "Date (text)", widget: string, required: false }
+      - { name: domain, label: Domain, widget: select, options: ["Cybersecurity", "Digital Forensics", "Software Engineering", "AI & Data Science"] }
+      - { name: credentialUrl, label: "Credential link", widget: string, required: false }
+      - { name: draft, label: "Draft (hidden)", widget: boolean, default: false }
+
+  - name: skills
+    label: "Skill stacks"
+    label_singular: "Skill stack"
+    folder: src/content/skills
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: stack, label: "Stack name", widget: string }
+      - { name: order, label: Order, widget: number, value_type: int }
+      - { name: tagline, label: Tagline, widget: string }
+      - name: groups
+        label: "Skill groups"
+        widget: list
+        fields:
+          - { name: name, label: "Group name", widget: string }
+          - { name: items, label: Items, widget: list }
+      - { name: draft, label: "Draft (hidden)", widget: boolean, default: false }
+
+  - name: volunteering
+    label: "Volunteering"
+    label_singular: "Organisation"
+    folder: src/content/volunteering
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: organisation, label: Organisation, widget: string }
+      - { name: role, label: Role, widget: string }
+      - { name: period, label: "Period (e.g. 2017 – present)", widget: string, required: false }
+      - { name: sortYear, label: "Sort year (newest first)", widget: number, value_type: int }
+      - { name: summary, label: Summary, widget: text }
+      - name: events
+        label: "Events and certificates"
+        widget: list
+        default: []
+        fields:
+          - { name: title, label: Event title, widget: string }
+          - { name: date, label: Date, widget: string, required: false }
+          - { name: description, label: Description, widget: text, required: false }
+          - { name: photo, label: Photo, widget: image, required: false }
+          - { name: certificate, label: "Certificate (image or PDF)", widget: file, required: false }
+      - { name: draft, label: "Draft (hidden)", widget: boolean, default: false }
+
+  - name: travel
+    label: "Travel"
+    label_singular: "Place"
+    folder: src/content/travel
+    create: true
+    extension: md
+    format: frontmatter
+    summary: "{{place}} · {{status}}"
+    fields:
+      - { name: place, label: "Place", widget: string }
+      - { name: country, label: Country, widget: string }
+      - { name: status, label: Status, widget: select, options: ["Visited", "Next"] }
+      - { name: when, label: "When (e.g. March 2025)", widget: string, required: false }
+      - { name: type, label: Type, widget: select, options: ["Hike", "City", "Family", "Conference", "Nature", "Pilgrimage"], required: false }
+      - { name: photos, label: Photos, widget: list, field: { name: photo, label: Photo, widget: image }, default: [] }
+      - { name: story, label: "Experience (1-2 sentences)", widget: text, required: false }
+      - { name: lesson, label: "Favourite moment or lesson", widget: string, required: false }
+      - { name: lat, label: Latitude, widget: number, value_type: float, required: false }
+      - { name: lng, label: Longitude, widget: number, value_type: float, required: false }
+      - { name: draft, label: "Draft (hidden). Untick to publish.", widget: boolean, default: true }
+
+  - name: books
+    label: "Books"
+    label_singular: "Book"
+    folder: src/content/books
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: author, label: Author, widget: string, required: false }
+      - { name: genre, label: Genre, widget: select, options: ["Religious", "Science fiction", "Literature", "Non-fiction", "Technical"] }
+      - { name: note, label: "One-line note", widget: string, required: false }
+      - { name: draft, label: "Draft (hidden)", widget: boolean, default: false }
+
+  - name: timeline
+    label: "Timeline events"
+    label_singular: "Timeline event"
+    folder: src/content/timeline
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: year, label: Year, widget: number, value_type: int }
+      - { name: label, label: "Label (e.g. Mar 2026)", widget: string }
+      - { name: title, label: Title, widget: string }
+      - { name: lane, label: Lane, widget: select, options: ["Research", "Softilo", "Engineering", "Life"] }
+      - { name: sort, label: "Order within the year", widget: number, value_type: int, default: 0 }
+      - { name: draft, label: "Draft (hidden)", widget: boolean, default: false }

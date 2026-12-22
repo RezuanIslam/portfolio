@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const p = site.profiles;
+const links = [
+  ['LinkedIn', p.linkedin], ['GitHub', p.github], ['HackerRank', p.hackerrank], ['Google Scholar', p.scholar],
+  ['ORCID', p.orcid], ['ResearchGate', p.researchgate], ['YouTube', p.youtube], ['TryHackMe', p.tryhackme], ['Hack The Box', p.hackthebox],
+].filter(([, u]) => u);
+---
+<Base title="Contact" description="Contact Rezuan Islam about PhD supervision, engineering roles or Softilo projects.">
+  <div class="page-hero">
+    <span class="label">Contact</span>
+    <h1>Open a conversation.</h1>
+    <p class="lead">{site.openTo}</p>
+  </div>
+  <section class="grid c2">
+    <div class="card">
+      <h3>Email</h3>
+      {site.email ? <p><a href={`mailto:${site.email}`}>{site.email}</a></p> : <p class="muted">Add your email in the admin panel under Site settings.</p>}
+      <h3 style="margin-top:20px">For Softilo projects</h3>
+      <p style="margin:0"><a href={site.softiloUrl + '/contact'} rel="noopener">softilo.co.uk/contact ↗</a></p>
+    </div>
+    <div class="card">
+      <h3>Find me online</h3>
+      <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px">
+        {links.map(([n, u]) => <li><a href={u} rel="me noopener">{n} ↗</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

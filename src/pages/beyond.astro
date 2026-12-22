@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+const live = (c: any) => !c.data.draft;
+const vol = (await getCollection('volunteering')).filter(live).sort((a, b) => b.data.sortYear - a.data.sortYear);
+const travel = (await getCollection('travel')).filter(live);
+const visited = travel.filter((t) => t.data.status === 'Visited');
+const next = travel.filter((t) => t.data.status === 'Next');
+const books = (await getCollection('books')).filter(live);
+---
+<Base title="Beyond work" description="Volunteering, travel, reading and the person behind the portfolio.">
+  <div class="page-hero">
+    <span class="label">Personal effects</span>
+    <h1>The person behind the case file.</h1>
+    <p class="lead">Service, travel and books. They shape how I work: show up, stay curious, finish what you start.</p>
+  </div>
+
+  <section aria-labelledby="vol">
+    <div class="sec-head"><h2 id="vol">Service and volunteering</h2></div>
+    <div class="grid c2">
+      {vol.map((v) => (
+        <article class="card">
+          {v.data.period && <span class="label">{v.data.period}</span>}
+          <h3>{v.data.organisation}</h3>
+          <p style="margin-bottom:6px"><strong>{v.data.role}</strong></p>
+          <p class="muted">{v.data.summary}</p>
+          {v.data.events.length > 0 && (
+            <ul style="padding-left:18px;margin:0">
+              {v.data.events.map((e: any) => (
+                <li>
+                  <strong>{e.title}</strong>{e.date && <span class="muted"> · {e.date}</span>}
+                  {e.description && <><br /><span class="muted">{e.description}</span></>}
+                  {e.photo && <img src={e.photo} alt={e.title} loading="lazy" style="margin-top:8px;border-radius:4px" />}
+                  {e.certificate && <><br /><a class="mono" href={e.certificate}>Certificate ↗</a></>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="trav">
+    <div class="sec-head"><h2 id="trav">Travel and hiking</h2><span class="mono muted">{visited.length} visited · {next.length} next</span></div>
+    {travel.length === 0 ? (
+      <div class="empty-note">Travel stories are on their way. Visited places, with photos and notes, and the next destinations on the list.</div>
+    ) : (
+      <>
+        <div class="grid c3">
+          {visited.map((t) => (
+            <article class="card">
+              {t.data.photos[0] && <img src={t.data.photos[0]} alt={`${t.data.place}, ${t.data.country}`} loading="lazy" style="border-radius:4px;margin-bottom:12px;aspect-ratio:4/3;object-fit:cover;width:100%" />}
+              <span class="label">{t.data.when}{t.data.type ? ` · ${t.data.type}` : ''}</span>
+              <h3>{t.data.place}, {t.data.country}</h3>
+              {t.data.story && <p class="muted">{t.data.story}</p>}
+              {t.data.lesson && <p style="margin:0"><em>{t.data.lesson}</em></p>}
+            </article>
+          ))}
+        </div>
+        {next.length > 0 && (
+          <>
+            <h3 style="margin-top:36px">Next on the list</h3>
+            <div>{next.map((t) => <span class="pill hot" title={t.data.story}>{t.data.place}, {t.data.country}</span>)}</div>
+          </>
+        )}
+      </>
+    )}
+  </section>
+
+  <section aria-labelledby="read">
+    <div class="sec-head"><h2 id="read">On my shelf</h2></div>
+    {books.length === 0 ? (
+      <div class="empty-note">A shelf of religious reading, science fiction and literature. Titles coming soon.</div>
+    ) : (
+      <div class="grid c3">
+        {books.map((b) => (
+          <div class="card"><span class="label">{b.data.genre}</span><h3>{b.data.title}</h3>{b.data.author && <p class="muted" style="margin:0">{b.data.author}</p>}{b.data.note && <p class="muted">{b.data.note}</p>}</div>
+        ))}
+      </div>
+    )}
+    {site.faithLine && <p class="quiet">{site.faithLine}</p>}
+  </section>
+</Base>

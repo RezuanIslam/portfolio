@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+
+const pubs = (await getCollection('publications')).filter((p) => !p.data.draft).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const themes = [...new Set(pubs.map((p) => p.data.theme))];
+const p = site.profiles;
+---
+<Base title="Research" description="Publications and research interests of Rezuan Islam: AI-driven cybersecurity, IoT security, intelligent systems and bioinformatics.">
+  <div class="page-hero">
+    <span class="label">File A · Research</span>
+    <h1>AI that defends systems and protects patients.</h1>
+    <p class="lead">My research sits on two threads: AI for cybersecurity (intrusion detection, zero-trust, IIoT) and AI for health (sepsis, medication safety, nanorobotics). I want to make both explainable and efficient enough to deploy. I am working towards a PhD in AI-driven cybersecurity, IoT security, intelligent systems and bioinformatics.</p>
+    <div class="btn-row">
+      {p.scholar && <a class="btn" href={p.scholar} rel="noopener">Google Scholar</a>}
+      {p.orcid && <a class="btn" href={p.orcid} rel="noopener">ORCID</a>}
+      {p.researchgate && <a class="btn" href={p.researchgate} rel="noopener">ResearchGate</a>}
+    </div>
+  </div>
+
+  <section aria-labelledby="pubs">
+    <div class="sec-head"><h2 id="pubs">Publications</h2><span class="mono muted">{pubs.length} outputs, newest first</span></div>
+    <div class="filters" role="group" aria-label="Filter by theme">
+      <button type="button" aria-pressed="true" data-theme="all">All</button>
+      {themes.map((t) => <button type="button" aria-pressed="false" data-theme={t}>{t}</button>)}
+    </div>
+    <div id="pub-list">
+      {pubs.map((x) => (
+        <article class="pub" data-theme={x.data.theme}>
+          <div class="date">{x.data.dateLabel ?? x.data.date.getFullYear()}</div>
+          <div>
+            <h3>{x.data.title}</h3>
+            <div class="venue">{x.data.venue}</div>
+            <div>
+              <span class="pill hot">{x.data.kind}</span>
+              <span class="pill">{x.data.authorPosition}</span>
+              <span class="pill">{x.data.theme}</span>
+            </div>
+            <div class="meta">
+              {x.data.link && <a href={x.data.link} rel="noopener">Repository ↗</a>}
+              {x.data.doi && <a href={x.data.doi} rel="noopener">DOI ↗</a>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="muted" style="margin-top:20px">More journal and conference papers are in preparation. Links to IEEE Xplore and DOIs are added as each paper is indexed.</p>
+  </section>
+
+  <section aria-labelledby="focus">
+    <div class="sec-head"><h2 id="focus">Research interests</h2></div>
+    <div class="grid c2">
+      <div class="card"><h3>AI-driven cybersecurity</h3><p class="muted">Real-time intrusion detection, lightweight models for constrained devices, explainable zero-trust risk scoring.</p></div>
+      <div class="card"><h3>IoT and IIoT security</h3><p class="muted">Detection that fits edge hardware: feature selection, model optimisation and honest benchmarking.</p></div>
+      <div class="card"><h3>Intelligent systems</h3><p class="muted">Multi-agent reinforcement learning, knowledge-graph reasoning with faithfulness checks, computer vision.</p></div>
+      <div class="card"><h3>Bioinformatics and health AI</h3><p class="muted">Early warning for sepsis in the ICU, medication safety, targeted treatment with nanorobot swarms.</p></div>
+    </div>
+  </section>
+  <script src="/js/filter.js" defer></script>
+</Base>
+

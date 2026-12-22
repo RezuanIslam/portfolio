@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+
+const pubs = (await getCollection('publications')).filter((p) => !p.data.draft);
+const conf = pubs.filter((p) => p.data.kind === 'Conference paper').length;
+const ach = (await getCollection('achievements')).filter((a) => !a.data.draft);
+const projects = (await getCollection('projects')).filter((p) => !p.data.draft);
+const timeline = (await getCollection('timeline'))
+  .filter((t) => !t.data.draft)
+  .sort((a, b) => a.data.year - b.data.year || a.data.sort - b.data.sort);
+
+const doors = [
+  { href: '/research', code: 'FILE A', title: 'Research', text: 'Papers, dissertation and the AI-for-security and AI-for-health threads behind a PhD plan.', cta: 'Open the research file' },
+  { href: '/softilo', code: 'FILE B', title: 'Softilo', text: 'Co-founding a UK software and AI company, with cybersecurity first.', cta: 'Open the Softilo file' },
+  { href: '/engineering', code: 'FILE C', title: 'Engineering', text: 'Projects, skills across four stacks, certifications and recognition.', cta: 'Open the engineering file' },
+];
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <span class="label">Subject profile · {site.location}</span>
+      <h1 id="hero-title">Cybersecurity researcher and software engineer building <em>AI you can trust.</em></h1>
+      <p class="lead">{site.subline}</p>
+      <div class="btn-row">
+        <a class="btn primary" href="/research">Explore my research</a>
+        <a class="btn" href="/contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="subject" style="margin:0">
+      <div class="photo"><img src="/images/profile.png" alt="Portrait of Rezuan Islam in a suit" width="864" height="1152" fetchpriority="high" /></div>
+      <figcaption class="tag">SUBJECT · R. ISLAM</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="doors-title">
+    <div class="sec-head"><h2 id="doors-title">Choose a file</h2><span class="mono muted">Three doors, one person</span></div>
+    <div class="doors">
+      {doors.map((d) => (
+        <a class="door" href={d.href}>
+          <span class="tab">{d.code}</span>
+          <h3>{d.title}</h3>
+          <p>{d.text}</p>
+          <span class="go">{d.cta} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section aria-label="At a glance">
+    <div class="stats">
+      <div class="stat"><b>{pubs.length}</b><span>Research outputs</span></div>
+      <div class="stat"><b>{conf}</b><span>Conference papers</span></div>
+      <div class="stat"><b>{projects.length}</b><span>Featured projects</span></div>
+      <div class="stat"><b>{ach.length}</b><span>Recognitions</span></div>
+      <div class="stat"><b>MSc</b><span>Distinction</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tl-title">
+    <div class="sec-head"><h2 id="tl-title">The timeline</h2><span class="mono muted">Evidence log</span></div>
+    <div class="legend mono muted">
+      <span style="color:var(--accent)">● Research</span><span style="color:var(--ok)">● Softilo</span><span style="color:var(--navy)">● Engineering and life</span>
+    </div>
+    <ol class="timeline">
+      {timeline.map((t) => (
+        <li data-lane={t.data.lane}>
+          <div class="when">{t.data.label}</div>
+          <div class="what">{t.data.title}<span class="lane">{t.data.lane}</span></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
